@@ -1,25 +1,42 @@
-import { Stack, Link } from 'expo-router';
+import { View } from 'react-native'
+import React, { useState } from 'react'
+import { Button, Divider, Text, TextInput } from 'react-native-paper'
+import { Link, router, useRouter } from 'expo-router'
 
-import { View } from 'react-native';
+export default function index() {
 
-import { Button } from '@/components/Button';
-import { Container } from '@/components/Container';
-import { ScreenContent } from '@/components/ScreenContent';
+    const router = useRouter()
+    const [contrasena, setContrasena] = useState("")
 
-export default function Home() {
+    function login(){
+        if (contrasena==="1234"){router.replace("/admin/inicio")}
+        else{router.push("/error")}
+        }
+
   return (
-    <View className={styles.container}>
-      <Stack.Screen options={{ title: 'Home' }} />
-      <Container>
-        <ScreenContent path="app/index.tsx" title="Home"></ScreenContent>
-        <Link href={{ pathname: '/details', params: { name: 'Dan' } }} asChild>
-          <Button title="Show Details" />
-        </Link>
-      </Container>
-    </View>
-  );
-}
+    <View className='p-4 gap-4'>
+      <Text variant="titleLarge">Index</Text>
 
-const styles = {
-  container: 'flex flex-1 bg-white',
-};
+     <Button
+        mode="contained"
+        onPress={()=> router.push("/invitados/catalogo")}>Acceso invitados</Button>
+
+    <Divider/>
+
+      <TextInput
+      mode='outlined'
+      label="Introduce tu Contraseña"
+      secureTextEntry={true}
+      value={contrasena}
+      onChangeText={setContrasena}/>
+
+    <Button
+    mode="contained"
+    onPress={login}>Acceso Administrador</Button>
+
+      <Link href={"/about"}>
+        <Text style={{textDecorationLine:"underline"}}>Acerca de</Text>
+      </Link>
+    </View>
+  )
+}
