@@ -2,6 +2,7 @@ import { View } from 'react-native'
 import React, { useState } from 'react'
 import { Button, Divider, Text, TextInput } from 'react-native-paper'
 import { Link, router, useRouter } from 'expo-router'
+import { navegarError } from '@/nav/Navegation'
 
 export default function index() {
 
@@ -10,7 +11,9 @@ export default function index() {
 
     function login(){
         if (contrasena==="1234"){router.replace("/admin/inicio")}
-        else{router.push("/error")}
+        else{
+          navegarError(router,"Contraseña Incorrecta")
+        }
         }
 
   return (
