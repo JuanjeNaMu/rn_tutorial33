@@ -5,12 +5,14 @@ import { router, useRouter } from 'expo-router'
 import { Coche, Coches } from '@/model/Types'
 import { consultarCoches } from '@/helpers/CrudCoches'
 import { navegarError } from '@/nav/Navegation'
+import { useCoche } from '@/store/CocheCompartido'
 
 export default function catalogo() {
 
 const [listaCoches, setListaCoches] = useState<Coches>([])
 const router = useRouter()
 useEffect(accionCargarCoches,[])
+const {coche, setCoche} = useCoche()
 
 function accionCargarCoches(){
   consultarCoches()
@@ -21,7 +23,11 @@ function accionCargarCoches(){
 function getFlatListItem(coche:Coche){
   return <List.Item 
           title={`${coche.marca} ${coche.modelo}`}
-          left={() => <List.Icon icon="car"/>}/>
+          left={() => <List.Icon icon="car"/>}
+          onPress={()=> {
+            setCoche(coche)
+            router.push("/invitados/detalle")
+          }}/>
 }
 
   return (
